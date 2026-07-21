@@ -1,0 +1,476 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>協会LPカンプ v4｜全国マーケティング支援協会</title>
+<style>
+  :root{
+    --page-bg:#e8ece9; --page-fg:#4a5550;
+    --g-deep:#1E7A5F; --g-mid:#2E9E77; --g-mint:#7FD4B5; --g-pale:#EAF7F1;
+    --ink:#14211D; --charcoal:#1F2A28; --card-line:#cfe9dd;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --page-bg:#161a18; --page-fg:#9fb0a8; }
+  }
+  :root[data-theme="dark"]{ --page-bg:#161a18; --page-fg:#9fb0a8; }
+  :root[data-theme="light"]{ --page-bg:#e8ece9; --page-fg:#4a5550; }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--page-bg); color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .stage{ display:flex; flex-direction:column; align-items:center; gap:14px; padding:28px 12px 60px; }
+  .comp-note{ color:var(--page-fg); font-size:12px; letter-spacing:.08em; text-align:center; line-height:1.7; }
+  .comp-note strong{ letter-spacing:.14em; }
+
+  .phone{
+    width:100%; max-width:460px; background:#fff; border-radius:8px; overflow:hidden;
+    box-shadow:0 12px 40px rgba(20,33,29,.25);
+  }
+
+  section{ padding:44px 22px; position:relative; overflow:hidden; }
+  .sec-label{
+    position:absolute; top:8px; right:10px; font-size:9px; letter-spacing:.12em;
+    color:#9db8ad; z-index:5;
+  }
+
+  /* ---------- shared parts ---------- */
+  .h-bar{ display:flex; gap:12px; align-items:flex-start; }
+  .h-bar .bar{ flex:0 0 6px; align-self:stretch; background:linear-gradient(180deg,var(--g-mid),var(--g-deep)); border-radius:3px; }
+  h2{ margin:0; font-size:24px; line-height:1.35; font-weight:900; letter-spacing:.01em; text-wrap:balance; }
+  .gr{ color:var(--g-deep); }
+  .lead{ font-size:14px; line-height:1.9; margin:14px 0 0; }
+  .cards{ display:flex; flex-direction:column; gap:12px; margin-top:20px; }
+  .card{
+    background:#fff; border:1px solid var(--card-line); border-radius:12px;
+    box-shadow:0 3px 12px rgba(30,122,95,.08); padding:16px;
+  }
+  .badge{
+    flex:0 0 52px; width:52px; height:52px; border-radius:50%;
+    background:radial-gradient(circle at 30% 25%, var(--g-mid), var(--g-deep));
+    display:flex; align-items:center; justify-content:center; box-shadow:0 3px 8px rgba(30,122,95,.35);
+  }
+  .badge svg{ width:26px; height:26px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .cta{
+    display:flex; align-items:center; justify-content:center; gap:12px;
+    margin:26px auto 0; padding:16px 20px; width:100%; border-radius:999px;
+    background:linear-gradient(180deg,#2d9e76,#176a51);
+    box-shadow:0 6px 16px rgba(23,106,81,.45), inset 0 1px 0 rgba(255,255,255,.35);
+    color:#fff; font-size:19px; font-weight:900; letter-spacing:.04em; text-decoration:none;
+  }
+  .cta .arr{
+    flex:0 0 30px; width:30px; height:30px; border-radius:50%; background:#fff; color:var(--g-deep);
+    display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900;
+  }
+  .ph{ /* AI画像プレースホルダー */
+    border-radius:14px; background:linear-gradient(135deg,#dde5e1,#c3cfc9);
+    border:1px solid #b8c6c0; display:flex; align-items:center; justify-content:center;
+    color:#61736c; font-size:11px; letter-spacing:.1em; text-align:center; line-height:1.8;
+  }
+  .ph-live{ /* 実写後入れ枠 */
+    border-radius:14px; border:2px dashed var(--g-mint); background:var(--g-pale);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--g-deep); font-size:11px; letter-spacing:.1em; text-align:center; line-height:1.8;
+  }
+  .corner{ position:absolute; width:34px; height:34px; border:0 solid var(--g-mint); }
+  .corner.tl{ top:10px; left:10px; border-top-width:2px; border-left-width:2px; }
+  .corner.tr{ top:10px; right:10px; border-top-width:2px; border-right-width:2px; }
+  .corner.bl{ bottom:10px; left:10px; border-bottom-width:2px; border-left-width:2px; }
+  .corner.br{ bottom:10px; right:10px; border-bottom-width:2px; border-right-width:2px; }
+
+  /* ---------- A hero ---------- */
+  .hero{ background:linear-gradient(180deg,#fff 55%, var(--g-pale)); padding-top:54px; }
+  .hero .chart{ position:absolute; top:20px; left:20px; opacity:.9; }
+  .hero h1{
+    margin:18px 0 0; font-size:44px; line-height:1.12; font-weight:900; letter-spacing:.01em;
+    transform:rotate(-2deg);
+  }
+  .hero .sub{
+    margin:16px 0 0; font-size:16.5px; font-weight:800; line-height:1.6; transform:rotate(-2deg);
+  }
+  .ribbon{ margin:24px -6px 0; transform:rotate(-3deg); display:flex; font-weight:900; font-size:15.5px; }
+  .ribbon .l{ background:linear-gradient(90deg,var(--g-deep),var(--g-mid)); color:#fff; padding:10px 8px 10px 14px; }
+  .ribbon .r{ background:#fff; border:2px solid var(--g-mid); color:var(--ink); padding:8px 14px; }
+  .org-chip{
+    display:inline-block; margin-top:26px; padding:5px 12px; border-radius:999px;
+    background:var(--g-pale); border:1px solid var(--g-mint); color:var(--g-deep);
+    font-size:12px; font-weight:800; letter-spacing:.06em;
+  }
+  .org{ display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .org .name{ font-size:19px; font-weight:900; border-bottom:3px solid var(--g-mint); padding-bottom:4px; }
+  .hero .photo{ height:210px; margin:24px 0 0; transform:rotate(2deg); box-shadow:0 8px 20px rgba(20,33,29,.18); }
+  .konna{ display:flex; align-items:center; gap:12px; margin:32px 0 0; color:var(--g-deep); font-weight:900; font-size:17px; letter-spacing:.14em; justify-content:center; }
+  .konna::before,.konna::after{ content:""; flex:1; height:2px; background:var(--g-mint); }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+  .grid2 .card{ display:flex; flex-direction:column; align-items:center; gap:10px; padding:14px 10px; text-align:center; }
+  .grid2 .card p{ margin:0; font-size:12.5px; font-weight:700; line-height:1.65; }
+
+  /* ---------- B walls ---------- */
+  .walls .num-card{ display:flex; align-items:center; gap:14px; padding:14px 16px; }
+  .walls .num{ font-size:26px; font-weight:900; color:var(--g-deep); font-variant-numeric:tabular-nums; border-right:2px dotted var(--g-mint); padding-right:14px; }
+  .walls .num-card p{ margin:0; font-size:14.5px; font-weight:800; line-height:1.55; }
+  .callout{
+    margin-top:22px; border:2px solid var(--g-mint); background:var(--g-pale); border-radius:12px;
+    padding:16px 18px; font-size:14px; font-weight:700; line-height:1.9;
+  }
+
+  /* ---------- C cause ---------- */
+  .cause{ background:linear-gradient(180deg,#fff, #f4faf7); }
+  .cause .photo{ height:150px; margin-top:18px; transform:rotate(1.5deg); }
+  .cause .card{ display:flex; gap:14px; align-items:flex-start; }
+  .cause .card h3{ margin:0 0 6px; font-size:15px; font-weight:900; line-height:1.5; }
+  .cause .card p{ margin:0; font-size:12.5px; line-height:1.8; color:#3a4742; }
+  .banner{
+    margin:24px -22px -44px; padding:26px 22px 34px; text-align:center; color:#fff;
+    background:linear-gradient(120deg,var(--g-deep),var(--g-mid));
+  }
+  .banner .s1{ font-size:14.5px; font-weight:800; margin:0; }
+  .banner .s2{ font-size:23px; font-weight:900; margin:8px 0 0; letter-spacing:.03em; }
+
+  /* ---------- D story ---------- */
+  .story h2{ font-size:26px; line-height:1.4; }
+  .story .top{ display:flex; gap:14px; margin-top:4px; }
+  .story .photo-live{ flex:0 0 120px; height:156px; margin-top:14px; }
+  .stats{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:20px; }
+  .stat{ text-align:center; padding:14px 6px; }
+  .stat .lbl{ font-size:10.5px; font-weight:800; color:#3a4742; border-bottom:2px solid var(--g-mint); padding-bottom:5px; display:inline-block; }
+  .stat .val{ margin-top:8px; font-size:13px; font-weight:900; color:var(--g-deep); white-space:nowrap; }
+  .stat .val b{ font-size:23px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .story-text{ margin-top:14px; border-left:5px solid var(--g-deep); }
+  .story-text p{ margin:0; font-size:13.5px; line-height:2.0; }
+  .sign{ display:flex; align-items:center; gap:12px; margin-top:22px; font-size:12.5px; font-weight:800; justify-content:center; }
+  .sign::before,.sign::after{ content:""; flex:1; height:1px; background:var(--g-mint); }
+
+  /* ---------- E benefits ---------- */
+  .bene{ background:linear-gradient(180deg,#f4faf7,#fff); }
+  .bene .row{ display:flex; align-items:center; gap:12px; padding:13px 16px; }
+  .bene .chip{
+    flex:0 0 40px; width:40px; height:40px; border-radius:10px; color:#fff; font-weight:900; font-size:15px;
+    background:linear-gradient(160deg,var(--g-mid),var(--g-deep)); display:flex; align-items:center; justify-content:center;
+    font-variant-numeric:tabular-nums;
+  }
+  .bene .row p{ margin:0; font-size:13.5px; font-weight:800; line-height:1.6; }
+  .kicker{ margin:24px 0 0; text-align:center; font-size:15px; font-weight:900; }
+  .kicker span{ background:linear-gradient(transparent 68%, var(--g-mint) 68%); padding:0 2px; }
+
+  /* ---------- F activities ---------- */
+  .act .card h3{ margin:0 0 6px; font-size:15px; font-weight:900; color:var(--ink); display:flex; gap:8px; align-items:center; }
+  .act .no{ color:var(--g-deep); }
+  .act .card p{ margin:0; font-size:12.5px; line-height:1.8; color:#3a4742; }
+
+  /* ---------- PHOTO live ---------- */
+  .live{ background:var(--g-pale); }
+  .live h2{ text-align:center; font-size:21px; }
+  .live .strip{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
+  .live .ph-live{ height:120px; background:#fff; }
+  .live .cap{ margin-top:6px; text-align:center; font-size:11px; font-weight:800; color:var(--g-deep); }
+  .live .note{ margin:16px 0 0; text-align:center; font-size:11px; color:#4a5550; letter-spacing:.06em; }
+
+  /* ---------- G fit ---------- */
+  .fit .ok-card h3,.fit .ng-card h3{ margin:0 0 12px; font-size:15px; font-weight:900; }
+  .fit ul{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .fit li{ font-size:13.5px; font-weight:700; line-height:1.6; display:flex; gap:9px; }
+  .fit .ok-card li::before{ content:"○"; color:var(--g-deep); font-weight:900; }
+  .ng-card{ background:var(--charcoal); border:none; color:#fff; }
+  .ng-card h3{ color:var(--g-mint); }
+  .fit .ng-card li::before{ content:"×"; color:var(--g-mint); font-weight:900; }
+  .fit .close{ margin-top:22px; text-align:center; font-size:14.5px; font-weight:900; line-height:2.0; }
+
+  /* ---------- FAQ ---------- */
+  .faq .card{ display:flex; flex-direction:column; gap:8px; }
+  .faq .q{ display:flex; gap:10px; align-items:flex-start; font-size:14px; font-weight:900; }
+  .faq .q .m{ flex:0 0 26px; width:26px; height:26px; border-radius:8px; background:var(--g-deep); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .faq .a{ margin:0 0 0 36px; font-size:12.5px; line-height:1.8; color:#3a4742; }
+
+  /* ---------- H apply ---------- */
+  .apply{ background:linear-gradient(180deg,#fff,var(--g-pale)); }
+  .steps{ display:flex; flex-direction:column; margin-top:18px; }
+  .step{ display:flex; align-items:center; gap:14px; }
+  .step .sc{
+    flex:0 0 74px; text-align:center; background:var(--g-deep); color:#fff; border-radius:8px;
+    font-size:11px; font-weight:900; padding:7px 0; letter-spacing:.08em;
+  }
+  .step p{ margin:0; font-size:14.5px; font-weight:800; padding:12px 0; }
+  .step-line{ width:2px; height:14px; background:var(--g-mint); margin-left:37px; }
+  .fee{
+    margin-top:22px; text-align:center; border:2px solid var(--g-mint); border-radius:14px; background:#fff; padding:16px;
+  }
+  .fee .note{ font-size:11px; color:#4a5550; margin:0 0 6px; }
+  .fee .yen{ font-size:15px; font-weight:900; margin:0; }
+  .fee .yen b{ font-size:28px; color:var(--g-deep); font-variant-numeric:tabular-nums; }
+  .fee .m{ font-size:12px; color:#3a4742; margin:4px 0 0; }
+  .apply .soft{ margin:16px 0 0; text-align:center; font-size:12.5px; line-height:1.9; }
+  .apply .last{ margin:14px 0 0; text-align:center; font-size:13px; font-weight:800; color:var(--g-deep); }
+
+  /* ---------- I closing ---------- */
+  .closing{
+    background:linear-gradient(150deg,var(--charcoal) 0%, #123f32 55%, var(--g-deep) 100%);
+    color:#fff; text-align:center; padding:56px 26px;
+  }
+  .closing p{ margin:0; font-size:13.5px; line-height:2.1; }
+  .closing .quote{ font-weight:800; }
+  .closing .quote .gm{ color:var(--g-mint); }
+  .closing .vision{ margin-top:22px; font-weight:800; }
+  .closing .slogan{ margin-top:30px; font-size:30px; font-weight:900; letter-spacing:.04em; }
+  .closing .slogan-sub{ margin-top:10px; font-size:12.5px; letter-spacing:.22em; color:var(--g-mint); font-weight:800; }
+  .closing .rule{ width:56px; height:3px; background:var(--g-mint); margin:26px auto 0; }
+</style>
+
+<div class="stage">
+  <p class="comp-note"><strong>LPデザインカンプ v4</strong>｜全国マーケティング支援協会<br>
+  灰色ブロック＝AI生成画像の想定位置／緑の点線枠＝実写を後入れ</p>
+
+  <div class="phone">
+
+    <!-- A -->
+    <section class="hero">
+      <span class="sec-label">A｜ファーストビュー</span>
+      <div class="corner tl"></div><div class="corner tr"></div>
+      <svg class="chart" width="72" height="40" viewBox="0 0 72 40">
+        <polyline points="2,34 18,26 32,30 48,14 66,6" stroke="#2E9E77" stroke-width="2.5" fill="none"/>
+        <circle cx="18" cy="26" r="3" fill="#2E9E77"/><circle cx="48" cy="14" r="3" fill="#2E9E77"/>
+        <path d="M60 4 l8 2 -4 7 z" fill="#2E9E77"/>
+      </svg>
+      <h1>競争から<span class="gr">共創</span>へ。</h1>
+      <p class="sub">一人で戦うマーケティングから、<br><span class="gr">信頼</span>でつながるマーケティングへ</p>
+      <div class="ribbon"><div class="l">仕事を奪い合う関係から、</div><div class="r">創り合う関係へ</div></div>
+      <div><span class="org-chip">専門性で仕事をする事業者のための協会</span></div>
+      <div class="org">
+        <svg width="34" height="34" viewBox="0 0 34 34">
+          <line x1="8" y1="10" x2="24" y2="7" stroke="#2E9E77" stroke-width="1.5"/>
+          <line x1="8" y1="10" x2="14" y2="26" stroke="#2E9E77" stroke-width="1.5"/>
+          <line x1="24" y1="7" x2="27" y2="22" stroke="#2E9E77" stroke-width="1.5"/>
+          <line x1="14" y1="26" x2="27" y2="22" stroke="#2E9E77" stroke-width="1.5"/>
+          <circle cx="8" cy="10" r="4" fill="#1E7A5F"/><circle cx="24" cy="7" r="3.4" fill="#2E9E77"/>
+          <circle cx="14" cy="26" r="3.4" fill="#2E9E77"/><circle cx="27" cy="22" r="4" fill="#7FD4B5"/>
+        </svg>
+        <span class="name">全国マーケティング支援協会</span>
+      </div>
+      <div class="ph photo">AI画像<br>ノートPCを囲んで協業する2人の事業者<br>（大きめ・顔がはっきり見える）</div>
+      <div class="konna">＜こんな方へ＞</div>
+      <div class="grid2">
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#fff"/></svg></div>
+          <p>Web／LINE／広告／SNS／<br>デザイン／動画の現役事業者</p>
+        </div>
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><path d="M3 20 L10 7 L14 13 L17 9 L21 20 Z"/><path d="M10 7 V3 H15 L13 5 L15 7"/></svg></div>
+          <p>専門性はある。でも<br>一人の限界も感じている</p>
+        </div>
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="6"/><circle cx="15.5" cy="12" r="6"/></svg></div>
+          <p>信頼で仕事を<br>創り合える仲間がほしい</p>
+        </div>
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><path d="M19 12 a7 7 0 1 1 -2.5 -5.4"/><path d="M17.5 2.8 L17 7 L21 6.4"/><path d="M5 12 a7 7 0 0 0 11.5 5.4" opacity=".55"/></svg></div>
+          <p>業界を、もっと<br>誠実で健全にしたい</p>
+        </div>
+      </div>
+      <a class="cta"><span class="arr">≫</span>正会員のご案内を見る</a>
+    </section>
+
+    <!-- B -->
+    <section class="walls">
+      <span class="sec-label">B｜壁</span>
+      <div class="h-bar"><div class="bar"></div><h2>こんな壁、<br>感じていませんか</h2></div>
+      <p class="lead">仕事もある。スキルもある。それでも――</p>
+      <div class="cards">
+        <div class="card num-card"><span class="num">01</span><p>交流会が、その場限りで終わる</p></div>
+        <div class="card num-card"><span class="num">02</span><p>発信はしている。でも協業までは生まれない</p></div>
+        <div class="card num-card"><span class="num">03</span><p>営業を止めれば、仕事も止まる</p></div>
+        <div class="card num-card"><span class="num">04</span><p>専門外の依頼まで、断れず抱え込む</p></div>
+        <div class="card num-card"><span class="num">05</span><p>外注で失敗し、結局ひとりに戻る</p></div>
+        <div class="card num-card"><span class="num">06</span><p>学び続けても、この先が見えない</p></div>
+      </div>
+      <div class="callout">原因は努力不足ではなく<br><strong class="gr">「一人で成果を出す働き方」</strong>そのものかもしれません。</div>
+    </section>
+
+    <!-- C -->
+    <section class="cause">
+      <span class="sec-label">C｜原因（パイロット済）</span>
+      <div class="h-bar"><div class="bar"></div><h2>その悩みの正体は、<br><span class="gr">「一人で成果を出す働き方」</span></h2></div>
+      <p class="lead">原因は、努力不足でも能力不足でもありません。</p>
+      <div class="ph photo">AI画像：3人の事業者がディスカッションする様子（大きめ）</div>
+      <div class="cards">
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="#fff"/></svg></div>
+          <div>
+            <h3>お客様が求めるのは「何でもできる人」ではない</h3>
+            <p>求めているのは課題の解決。専門家のチームの方が、大きな価値を届けられる。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><path d="M4 5 h10 v7 h-6 l-3 3 v-3 h-1 z"/><path d="M20 9 l-4 4 M16 9 l4 4"/></svg></div>
+          <div>
+            <h3>業界では「競争」が当たり前になっていた</h3>
+            <p>同業者はライバル、ノウハウは隠す。その結果、一人で抱え込み、届けられる価値まで小さくなる。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="badge"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="6"/><circle cx="15.5" cy="12" r="6"/></svg></div>
+          <div>
+            <h3>変えるべきは手法ではなく「あり方」</h3>
+            <p>手法は変わり続けても、人と人との信頼だけは変わらない。</p>
+          </div>
+        </div>
+      </div>
+      <div class="banner">
+        <p class="s1">「仕事を奪い合う」から「仕事を創り合う」へ。</p>
+        <p class="s2">共創という選択肢。</p>
+      </div>
+    </section>
+
+    <!-- D -->
+    <section class="story">
+      <span class="sec-label">D｜代表（パイロット済）</span>
+      <div class="corner tl"></div><div class="corner br"></div>
+      <div class="top">
+        <h2>一人の成功では、<br>本当の課題は<br>解決できない。</h2>
+        <div class="ph-live photo-live">実写<br>代表写真<br>（後入れ）</div>
+      </div>
+      <div class="stats">
+        <div class="card stat"><span class="lbl">経営コンサル歴</span><div class="val">約<b>13</b>年</div></div>
+        <div class="card stat"><span class="lbl">マーケティング支援</span><div class="val"><b>150</b>社<small>以上</small></div></div>
+        <div class="card stat"><span class="lbl">企業研修</span><div class="val">年間<b>100</b>本<small>以上</small></div></div>
+      </div>
+      <div class="card story-text">
+        <p>現場で出会ったのは、高い専門性を持ちながら「一人では限界がある」と悩む専門家たちでした。誠実な事業者が正しく評価されない業界を変えたい――その想いで、この協会を立ち上げました。</p>
+      </div>
+      <div class="sign">一般社団法人全国マーケティング支援協会　代表理事　金澤 則幸</div>
+    </section>
+
+    <!-- E -->
+    <section class="bene">
+      <span class="sec-label">E｜会員の変化</span>
+      <div class="h-bar"><div class="bar"></div><h2>会員になると、<br>働き方はこう変わる</h2></div>
+      <div class="cards">
+        <div class="card row"><span class="chip">01</span><p>全国に、安心して任せ合える仲間ができる</p></div>
+        <div class="card row"><span class="chip">02</span><p>チームを組み、一人では無理な案件に挑める</p></div>
+        <div class="card row"><span class="chip">03</span><p>得意分野に集中し、専門性で選ばれる</p></div>
+        <div class="card row"><span class="chip">04</span><p>紹介・協業で、仕事を創り合える</p></div>
+        <div class="card row"><span class="chip">05</span><p>実践者同士で、最新ノウハウを交換できる</p></div>
+        <div class="card row"><span class="chip">06</span><p>経営の悩みを、同じ立場で語れる仲間がいる</p></div>
+      </div>
+      <p class="kicker"><span>仲間の力を借り、あなたの力を貸す。それが共創です。</span></p>
+    </section>
+
+    <!-- F -->
+    <section class="act">
+      <span class="sec-label">F｜活動内容</span>
+      <div class="h-bar"><div class="bar"></div><h2>理念で終わらせない。<br>毎月、全国で動いています。</h2></div>
+      <div class="cards">
+        <div class="card"><h3><span class="no">①</span>月1回の勉強会・セミナー</h3><p>AI活用・動画マーケティング・広告運用など、実践者が最新ノウハウを共有。アーカイブ視聴も可能。</p></div>
+        <div class="card"><h3><span class="no">②</span>全国マーケティング交流会</h3><p>東京・名古屋・大阪・静岡・福岡など全国各地で開催。名刺交換で終わらない、共創の入口。</p></div>
+        <div class="card"><h3><span class="no">③</span>協業プロジェクト</h3><p>専門家同士がチームを組み、一人では受けられない案件に挑戦。</p></div>
+        <div class="card"><h3><span class="no">④</span>会員紹介・情報発信</h3><p>会員の取り組みを記事や動画で発信。誠実な仕事が、正しく評価される形に。</p></div>
+        <div class="card"><h3><span class="no">⑤</span>全国ネットワーク</h3><p>地域を越えて、どこにいても相談できる仲間とつながる。</p></div>
+      </div>
+    </section>
+
+    <!-- PHOTO -->
+    <section class="live">
+      <span class="sec-label">PHOTO｜実写</span>
+      <h2>全国各地で、<span class="gr">共創</span>が始まっています</h2>
+      <div class="strip">
+        <div>
+          <div class="ph-live">実写<br>勉強会の様子</div>
+          <p class="cap">東京</p>
+        </div>
+        <div>
+          <div class="ph-live">実写<br>交流会の様子</div>
+          <p class="cap">名古屋</p>
+        </div>
+      </div>
+      <p class="note">※このセクションはAI生成せず、実写をそのまま配置</p>
+    </section>
+
+    <!-- G -->
+    <section class="fit">
+      <span class="sec-label">G｜価値観</span>
+      <div class="h-bar"><div class="bar"></div><h2>出会いたいのは「肩書き」<br>ではなく<span class="gr">「価値観」</span></h2></div>
+      <div class="cards">
+        <div class="card ok-card">
+          <h3 class="gr">歓迎したいのは、こんな方</h3>
+          <ul>
+            <li>「共創」という価値観に共感できる</li>
+            <li>専門性を磨き続けている</li>
+            <li>知見を共有し、仲間に貢献できる</li>
+            <li>お客様と業界の未来を本気で考えられる</li>
+          </ul>
+        </div>
+        <div class="card ng-card">
+          <h3>ご遠慮いただいているのは</h3>
+          <ul>
+            <li>仕事をもらうことだけが目的の方</li>
+            <li>ノウハウを受け取るだけの方</li>
+            <li>同業者を競争相手としか見られない方</li>
+          </ul>
+        </div>
+      </div>
+      <p class="close">ここは、サービスを受ける場所ではありません。<br><span class="gr">仲間と価値を創り合う場所です。</span></p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq">
+      <span class="sec-label">FAQ</span>
+      <div class="h-bar"><div class="bar"></div><h2>よくあるご質問</h2></div>
+      <div class="cards">
+        <div class="card">
+          <div class="q"><span class="m">Q</span>地方在住でも参加できますか？</div>
+          <p class="a">勉強会はオンライン開催＋アーカイブ視聴に対応。交流会も全国各地で開催しています。</p>
+        </div>
+        <div class="card">
+          <div class="q"><span class="m">Q</span>個人事業主や副業でも入会できますか？</div>
+          <p class="a">法人・個人・働き方は問いません。専門性と理念への共感を大切にしています。</p>
+        </div>
+        <div class="card">
+          <div class="q"><span class="m">Q</span>交流会は営業の場ですか？</div>
+          <p class="a">いいえ。目的は信頼関係づくりと協業です。営業だけが目的のご参加はお断りしています。</p>
+        </div>
+        <div class="card">
+          <div class="q"><span class="m">Q</span>年会費のほかに費用はかかりますか？</div>
+          <p class="a">年会費は33,000円（月あたり2,750円）。イベント参加費などは都度ご案内します。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- H -->
+    <section class="apply">
+      <span class="sec-label">H｜入会</span>
+      <div class="h-bar"><div class="bar"></div><h2>入会までの流れ</h2></div>
+      <div class="steps">
+        <div class="step"><span class="sc">STEP 1</span><p>お申し込み</p></div>
+        <div class="step-line"></div>
+        <div class="step"><span class="sc">STEP 2</span><p>内容確認・ご案内</p></div>
+        <div class="step-line"></div>
+        <div class="step"><span class="sc">STEP 3</span><p>入会手続き</p></div>
+        <div class="step-line"></div>
+        <div class="step"><span class="sc">STEP 4</span><p>活動スタート</p></div>
+      </div>
+      <div class="fee">
+        <p class="note">※推薦制度・入会条件があります</p>
+        <p class="yen">年会費 <b>33,000</b>円</p>
+        <p class="m">（月あたり2,750円）</p>
+      </div>
+      <p class="soft">無理な勧誘はいたしません。<br>理念への共感を大切にしています。</p>
+      <a class="cta"><span class="arr">≫</span>正会員へ申し込む</a>
+      <p class="last">競争から共創へ。ご参加をお待ちしています。</p>
+    </section>
+
+    <!-- I -->
+    <section class="closing">
+      <span class="sec-label" style="color:#5c7a6f">I｜最後に</span>
+      <p class="quote">一人で勝つより、仲間と価値を創る。</p>
+      <p style="margin-top:20px">「この人はライバルだ」と思ったとき、<br>思い出してください。</p>
+      <p class="quote" style="margin-top:8px"><span class="gm">「この人となら、もっと大きな価値を<br>届けられるかもしれない」</span></p>
+      <p style="margin-top:20px">その視点の変化が、業界を変える第一歩になる。<br>仲間と創る価値は、その先にいる<br>全国の中小企業に届く。</p>
+      <p class="vision">47都道府県、どこにいても頼れる仲間がいる。<br>その未来を、一緒につくりませんか。</p>
+      <div class="rule"></div>
+      <p class="slogan">競争から共創へ。</p>
+      <p class="slogan-sub">全国マーケティング支援協会</p>
+    </section>
+
+  </div>
+
+  <p class="comp-note">v4原稿（lp_image_draft_v4.md）準拠｜このカンプはレイアウト・文字量確認用。<br>本番は各セクションをGPT Image 2で画像生成し、UTAGEに配置します。</p>
+</div>
